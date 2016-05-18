@@ -20,4 +20,4 @@
 # Visual Basic for Applications (VBA)
 # XSLT
 # Z
-goto #Awk
+goto [#Awk](https://github.com/eloop-congress/enterprise-patterns/wiki/Enterpriseloop-von-a-bis-z)
