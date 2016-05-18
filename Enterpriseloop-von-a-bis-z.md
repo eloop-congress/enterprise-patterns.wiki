@@ -36,7 +36,7 @@ LOOP
 [Service]
 Type=forking
 ExecStart=/etc/init.d/esb start
-ExecStop=/bin/sh -c "/kill -9 $(cat /var/run/esb.pid)"
+ExecStop=/bin/sh -c "kill -9 $(cat /var/run/esb.pid)"
 Restart=always
 RestartSec=1s
 ```
