@@ -31,6 +31,12 @@ LOOP
 # Objective-C
 # PHP
 # Ruby
+```ruby
+loop do
+  main rescue nil
+  sleep 1
+end
+```
 # Systemd
 ```
 [Service]
