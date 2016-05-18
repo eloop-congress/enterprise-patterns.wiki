@@ -10,7 +10,9 @@ goto :loop
 ```
 # Cobol
 # Docker
+```
 docker run --restart=yes shop
+```
 # Erlang
 # Fortran
 # Go
