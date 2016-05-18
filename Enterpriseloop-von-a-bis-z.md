@@ -4,7 +4,7 @@
 @echo off
 cls
 :loop
-echo Run
+start program.exe
 ping -n 2 127.0.0.1 > NUL
 goto :loop
 ```
