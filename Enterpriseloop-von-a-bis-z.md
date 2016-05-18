@@ -17,6 +17,11 @@
 # SQL
 # Tcl
 # Unix Shell
+```sh
+while sleep 1; do
+:
+done
+```
 # Visual Basic for Applications (VBA)
 # XSLT
 # Z
