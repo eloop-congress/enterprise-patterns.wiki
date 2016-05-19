@@ -1,4 +1,12 @@
 # Awk
+```awk
+BEGIN { 
+  while(1) { 
+    system("./doit.sh") 
+    system("sleep 1"); 
+  } 
+}
+```
 # Batch
 ```
 @echo off
