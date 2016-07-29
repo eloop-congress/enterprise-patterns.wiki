@@ -69,6 +69,15 @@ LOOP
 ```
 # LabView
 # Monit
+```
+check process mysqld with pidfile /var/run/mysqld/mysqld.pid
+  group mysql
+  start program = "/etc/init.d/mysql start"
+  stop program = "/etc/init.d/mysql stop"
+  if failed host 127.0.0.1 port 3306
+    with timeout 15 seconds
+  then restart
+```
 # NASM
 # Objective-C
 # PHP
