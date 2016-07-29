@@ -56,6 +56,18 @@ LOOP
 # NASM
 # Objective-C
 # PHP
+```php
+<?php
+while (true) {
+    try {
+        $dbh = new PDO("mysql:host=localhost;dbname=blahblah", $user, $pass);
+        break;
+    } catch (PDOException $e) {
+        echo "Something went wrong, retrying...";
+        usleep(500);
+    }
+}
+```
 # Ruby
 ```ruby
 loop do
