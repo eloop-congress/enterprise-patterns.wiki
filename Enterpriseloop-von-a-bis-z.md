@@ -16,7 +16,10 @@ start run.exe
 ping -n 2 127.0.0.1 > NUL
 goto :loop
 ```
-# Cobol
+# Cron
+```
+*/15 * * * * ps -ef | grep -v server && /etc/init.d/server start
+```
 # Docker
 ```
 docker run --restart=yes shop
