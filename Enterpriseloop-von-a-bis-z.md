@@ -25,6 +25,21 @@ goto :loop
 docker run --restart=yes shop
 ```
 # Erlang
+```erlang
+-module(worker_sup).
+-behaviour(supervisor).
+...
+start_link() ->
+  supervisor:start_link({local, ?MODULE}, ?MODULE, []).
+
+restart_child() ->
+  supervisor:restart_child(?MODULE, worker).
+
+init([]) ->
+  {ok, {{ one_for_one, 5, 10}, [
+    {worker, {worker, start_link, []}, transient, 2000, worker, [worker]}
+  ]}}.
+```
 # Fortran
 # Go
 # Haskell
