@@ -8,7 +8,7 @@ BEGIN {
 }
 ```
 # Batch
-```
+```batch
 @echo off
 cls
 :loop
@@ -42,8 +42,9 @@ init([]) ->
 ```
 # Fortran
 # Go
-```
+```go
 package main
+import "time"
 
 func mymain() {
 	defer func() {
@@ -55,6 +56,7 @@ func mymain() {
 func main() {
 	for {
 		mymain()
+		time.Sleep(1 * time.Second)
 	}
 }
 ```
