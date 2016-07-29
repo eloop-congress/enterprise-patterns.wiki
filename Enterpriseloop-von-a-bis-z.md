@@ -18,7 +18,7 @@ goto :loop
 ```
 # Cron
 ```
-*/15 * * * * ps -ef | grep -v server && /etc/init.d/server start
+*/1 * * * * ps -ef | grep server || /etc/init.d/server start
 ```
 # Docker
 ```
