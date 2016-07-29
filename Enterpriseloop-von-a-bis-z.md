@@ -42,6 +42,22 @@ init([]) ->
 ```
 # Fortran
 # Go
+```
+package main
+
+func mymain() {
+	defer func() {
+		recover()
+	}()
+	doit()
+}
+
+func main() {
+	for {
+		mymain()
+	}
+}
+```
 # Haskell
 # Java
 # Kixtart
