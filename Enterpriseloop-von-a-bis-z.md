@@ -101,6 +101,45 @@ Restart=always
 RestartSec=1s
 ```
 # Tcl
+```
+proc retry {body args} {                                                                                                                
+    if {[lindex $args end-1] == "finally"} {                                                                                            
+        set traps [lrange $args 0 end-2]                                                                                                
+        set finally [lrange $args end-1 end]                                                                                            
+    } else {                                                                                                                            
+        set traps $args                                                                                                                 
+        set finally {}                                                                                                                  
+    }                                                                                                                                   
+    while 1 {                                                                                                                           
+        uplevel [list try $body {*}$traps on ok {} break {*}$finally]                                                                   
+    }                                                                                                                                   
+}                                                                                                                                       
+                                                                                                                                        
+retry {                                                                                                                                 
+    send_message "Hello"                                                                                                                
+} trap NetworkBusy {msg info} {                                                                                                         
+    puts "Ooopsi: $msg"                                                                                                                 
+    after 1                                                                                                                             
+}proc retry {body args} {                                                                                                                
+    if {[lindex $args end-1] == "finally"} {                                                                                            
+        set traps [lrange $args 0 end-2]                                                                                                
+        set finally [lrange $args end-1 end]                                                                                            
+    } else {                                                                                                                            
+        set traps $args                                                                                                                 
+        set finally {}                                                                                                                  
+    }                                                                                                                                   
+    while 1 {                                                                                                                           
+        uplevel [list try $body {*}$traps on ok {} break {*}$finally]                                                                   
+    }                                                                                                                                   
+}                                                                                                                                       
+                                                                                                                                        
+retry {                                                                                                                                 
+    send_message "Hello"                                                                                                                
+} trap NetworkBusy {msg info} {                                                                                                         
+    puts "Ooopsi: $msg"                                                                                                                 
+    after 1                                                                                                                             
+}
+```
 # Unix Shell
 ```sh
 while sleep 1; do
